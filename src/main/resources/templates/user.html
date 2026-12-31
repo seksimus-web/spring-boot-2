@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal page</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Personal page</h1>
+
+<form th:action="@{/logout}" method="post">
+    <button class="btn" type="submit">Logout</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Date of birth</th>
+        <th>Age</th>
+        <th>Sex</th>
+        <th>Penis length (cm)</th>
+        <th>Email</th>
+        <th>Roles</th>
+    </tr>
+
+    <tr>
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.firstName}"></td>
+        <td th:text="${user.lastName}"></td>
+        <td th:text="${user.birthDate}"></td>
+        <td th:text="${user.age}"></td>
+        <td th:text="${user.sex}"></td>
+        <td th:text="${user.penisLengthCm}"></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <ul>
+                <li th:each="role : ${user.roles}"
+                    th:text="${role.name}"></li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
